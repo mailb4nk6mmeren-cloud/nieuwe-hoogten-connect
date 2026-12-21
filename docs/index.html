@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://*.supabase.co wss://*.supabase.co; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta name="theme-color" content="#183c37"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="description" content="Ontdek de begeleide wandelreizen van Nieuwe Hoogten.">
+<link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./assets/logo.png">
+<link rel="stylesheet" href="./style.css"><title>Nieuwe Hoogten Connect</title>
+</head>
+<body>
+
+<main id="login" class="login-view">
+  <div class="login-card">
+    <img src="./assets/logo.png" alt="Nieuwe Hoogten" class="login-logo">
+    <h1>Nieuwe Hoogten Connect</h1>
+    <p class="muted">Log in met je eigen beheeraccount of het registratieaccount van de beurs-iPad.</p>
+    <div id="setupNotice" class="demo-banner" hidden>De database is nog niet aangesloten. Er worden geen gegevens opgeslagen. Volg de installatiehandleiding.</div>
+    <form id="loginForm">
+      <div class="field"><label for="loginEmail">E-mailadres</label><input id="loginEmail" type="email" autocomplete="username" required></div>
+      <div class="field"><label for="loginPassword">Wachtwoord</label><input id="loginPassword" type="password" autocomplete="current-password" required></div>
+      <p class="error" id="loginError" role="status"></p><button id="loginButton" class="primary" type="submit">Inloggen</button>
+    </form>
+  </div>
+</main>
+<main id="visitor" class="visitor" hidden>
+  <aside class="scene">
+    <img class="scene-photo" src="./assets/schotland.jpg" alt="Originele reisfoto: tenten in een Schotse bergvallei">
+    <div class="scene-shade"></div>
+    <div class="scene-inner">
+      <img class="brand-logo" src="./assets/logo.png" alt="Nieuwe Hoogten">
+      <div class="scene-copy">
+        <p class="eyebrow">Begeleide reizen</p>
+        <h1>Schotland<span class="hero-adventure">Wandelen &amp; wildkamperen</span></h1>
+        <p>In de Hooglanden, buiten de gebaande paden.</p>
+      </div>
+      <span class="scene-footer">nieuwehoogten.nl</span>
+    </div>
+  </aside>
+  <section class="registration" aria-labelledby="formTitle">
+    <div class="form-wrap" id="formWrap">
+      
+      <h2 id="formTitle">Leuk dat we elkaar<br class="desktop-only"> gesproken hebben!</h2>
+      <p class="intro">Benieuwd naar jouw volgende avontuur in Schotland? Kies zelf hoe je in contact wilt blijven.</p>
+      <form id="leadForm">
+        <div class="field"><label for="name">Voornaam</label><input id="name" name="name" type="text" placeholder="Jouw voornaam" autocomplete="off" maxlength="60" required></div>
+        <div class="contact-fields">
+          <div class="field"><label for="email">E-mailadres</label><input type="email" inputmode="email" id="email" name="email" placeholder="jouw@email.nl" autocomplete="off" maxlength="120"></div>
+          <div class="field"><label for="phone">Telefoonnummer</label><input type="tel" inputmode="tel" id="phone" name="phone" placeholder="06 …" autocomplete="off" maxlength="30"></div>
+        </div>
+        <p class="contact-hint">E-mail voor reisinformatie of nieuwsbrief; telefoon alleen bij een belverzoek.</p>
+        <fieldset><legend>Hoe wil je in contact blijven?</legend>
+          <label class="choice"><input type="checkbox" name="program" id="program"><span><strong>Ontvang het reisprogramma</strong><small>Route en praktische informatie, rechtstreeks in je inbox.</small></span></label>
+          <label class="choice"><input type="checkbox" name="callback" id="callback"><span><strong>Vrijblijvend gebeld worden</strong><small>Samen bespreken we of de reis bij jou past.</small></span></label>
+          <label class="choice"><input type="checkbox" name="newsletter" id="newsletter"><span><strong>Nieuwsbrief van Nieuwe Hoogten</strong><small>Maximaal twee keer per jaar: nieuwe reizen, wandeltips en verhalen uit Schotland.</small></span></label>
+        </fieldset>
+        <div class="dynamic-fields" id="detailFields" hidden>
+          <div class="field" id="periodBox" hidden><label for="period">Gewenste reisperiode <small>(optioneel)</small></label><select name="period" id="period"><option value="">Maak een keuze</option><option>April 2027</option><option>Later in 2027</option><option>2028 of later</option><option>Ik oriënteer me nog</option></select></div>
+          <div class="field" id="timeBox" hidden><label for="moment">Wanneer kan ik je het beste bellen? <small>(optioneel)</small></label><select id="moment" name="moment"><option value="">Maakt niet uit</option><option>Overdag</option><option>Avond</option><option>Weekend</option></select></div>
+        </div>
+        <p class="error" id="formError" aria-live="polite"></p>
+        <button type="submit" class="primary">Versturen</button>
+        <p class="privacy">Geheel vrijblijvend. Je bepaalt hoe we contact houden en kunt je toestemming altijd intrekken. <button class="text-btn" type="button" id="privacyBtn">Over je gegevens</button></p>
+      </form>
+    </div>
+    <div class="confirmation" id="confirmation" hidden>
+      <div class="successmark" aria-hidden="true">✓</div>
+      <h2>Bedankt!</h2><p id="confirmationText"></p>
+      <button class="primary" id="newVisitor" type="button">Volgende bezoeker</button>
+    </div>
+  </section>
+</main>
+<main id="admin" class="admin" hidden>
+  <aside class="admin-side">
+    <img src="./assets/logo.png" alt="Nieuwe Hoogten" class="admin-logo">
+    <p class="admin-brand">Connect</p>
+    <nav aria-label="Beheeromgeving"><button class="nav-active" data-tab="contacts">Contacten</button><button data-tab="newsletter">Nieuwsbrief</button><button data-tab="mail">Automatische e-mail</button></nav>
+    <div class="admin-side-bottom"><p>Vakantiebeurs<br>7–10 januari 2027</p><button id="signOutAdmin" type="button" class="secondary signout">Uitloggen</button></div>
+  </aside>
+  <div class="admin-main">
+    <header class="admin-header"><div><p class="eyebrow dark">Beursregistratie</p><h2 id="adminTitle">Contacten</h2><p class="muted" id="adminSubtitle">Volg je gesprekken persoonlijk op.</p></div><button id="export" class="secondary">Exporteer contacten</button></header>
+    <div id="mailWarning" class="demo-banner">E-mailverzending is nog niet aangesloten. Aanvragen blijven wel veilig opgeslagen.</div><p id="adminError" class="error" role="status"></p><button id="reloadContacts" class="secondary refresh-btn" type="button">Vernieuwen</button>
+    <section id="contactsPanel">
+      <div class="stats" id="stats"></div>
+      <div class="list-tools"><label class="search"><span>Zoeken</span><input id="search" placeholder="Zoek op naam of e-mail"></label><label><span>Filter</span><select id="filter"><option value="all">Alle contacten</option><option value="callback">Belverzoek</option><option value="program">Reisinformatie</option><option value="newsletter">Nieuwsbrief</option><option value="booked">Geboekt</option><option value="due">Opvolging gepland</option></select></label></div>
+      <div id="contactList" class="contact-list"></div>
+    </section>
+    <section id="newsletterPanel" hidden>
+      <article class="panel"><div class="panel-head"><div><h3>Nieuwsbriefabonnees</h3><p class="muted">Alleen contacten die hier apart toestemming voor hebben gegeven.</p></div><span class="tag" id="subscriberCount"></span></div><div id="subscriberList"></div></article>
+      <article class="panel"><h3>Voorgestelde planning</h3><p>Een nieuwsbrief in het voorjaar en een in het najaar. Zo houd je contact zonder veel berichten te sturen.</p><div class="newsletter-plan"><div><strong>Voorjaar</strong><p>Reisaanbod en inspiratie</p></div><div><strong>Najaar</strong><p>Verhalen uit Schotland en de planning voor volgend jaar</p></div></div><p class="muted">Gebruik alleen de actuele abonneelijst. Verzend de nieuwsbrief pas nadat een afmeldmogelijkheid en verzenddienst zijn ingericht.</p></article>
+    </section>
+    <section id="mailPanel" hidden>
+      <article class="panel mail-preview"><p class="eyebrow dark">Voorbeeld automatische reisinformatie</p><h3>Leuk je ontmoet te hebben op de Vakantiebeurs!</h3><p class="muted">Van: Nieuwe Hoogten · Ben<br>Aan: [voornaam]</p><hr><p>Hoi [voornaam],</p><p>Leuk dat we elkaar hebben gesproken op de Vakantiebeurs en dat je interesse hebt in een avontuur in de Schotse Hooglanden!</p><p>Zoals beloofd stuur ik je hierbij meer informatie over de wandelreizen van Nieuwe Hoogten. In een kleine groep ontdekken we Schotland, buiten de gebaande paden.</p><a class="primary mail-link" href="https://www.nieuwehoogten.nl/" target="_blank" rel="noopener">Bekijk de reiservaring</a><p>Mocht je nog vragen hebben of twijfelen of de reis bij je past, stuur me gerust een berichtje. Ik denk graag met je mee.</p><p>Groet,<br>Ben<br>Nieuwe Hoogten</p><hr><p class="muted">De automatische verzending is uitgeschakeld totdat een zakelijke afzender en verzenddienst zijn geconfigureerd.</p></article>
+    </section>
+  </div>
+</main>
+<div id="kioskFooter" class="kiosk-footer" hidden><button type="button" class="text-btn" id="signOutKiosk">Registratiemodus verlaten</button></div>
+<dialog id="privacyDialog"><h3>Over je gegevens</h3><p>Je kiest zelf of je reisinformatie, een telefoongesprek en/of maximaal twee nieuwsbrieven per jaar wilt ontvangen. Deze keuzes zijn onafhankelijk.</p><p>Nieuwe Hoogten bewaart je contactgegevens uitsluitend voor de keuzes die je hebt gemaakt en de bijbehorende opvolging. Je kunt je toestemming intrekken of om verwijdering vragen via <a href="https://www.nieuwehoogten.nl/contact" target="_blank" rel="noopener noreferrer">het contactformulier</a>.</p><p>We bewaren gegevens niet langer dan nodig voor het gekozen doel. Meer informatie vind je in de privacyverklaring op de website van Nieuwe Hoogten.</p><button class="primary" type="button" id="closePrivacy">Sluiten</button></dialog>
+<dialog id="contactDialog"></dialog>
+<script src="./config.js"></script><script type="module" src="./app.js"></script>
+</body></html>

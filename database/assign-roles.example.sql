@@ -1,0 +1,8 @@
+-- First: use Supabase Authentication > Users to create two users with distinct credentials.
+-- Never paste credentials into SQL or into the GitHub repository.
+-- Replace these placeholder UUIDs with the actual auth user IDs printed by the Dashboard.
+-- Run only once you have confirmed the people/accounts:
+-- insert into public.nh_connect_members(user_id,role) values
+--   ('ADMIN_USER_UUID'::uuid,'admin'),
+--   ('IPAD_USER_UUID'::uuid,'kiosk');
+-- The kiosk role cannot read, update or delete any registration.
