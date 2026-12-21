@@ -47,6 +47,12 @@ async function signOut(){
 }
 $('signOutAdmin').onclick=signOut;$('signOutKiosk').onclick=signOut;
 ['program','callback','newsletter'].forEach(id=>$(id).addEventListener('change',updateFields));
+// Server controls whether sending is active. Registration remains saved if e-mail fails.
+function requestAutomaticMail(data){
+ if(config.emailConfigured===true&&data.email){
+  void supabase.functions.invoke('nh-connect-mail',{body:{contact_id:data.id}}).catch(()=>{});
+ }
+}
 $('leadForm').addEventListener('submit',async e=>{
  e.preventDefault();if(mode!=='visitor'||!supabase||submitting)return;
  message('formError','');
@@ -57,11 +63,11 @@ $('leadForm').addEventListener('submit',async e=>{
   // No SELECT or returning representation: the kiosk may insert, but cannot read any leads.
   const result=await supabase.from('nh_connect_contacts').insert(data);
   if(result.error){
-   if(result.error.code==='23505' && result.error.message?.includes('nh_connect_contacts_pkey')){showSuccess();return;}
+   if(result.error.code==='23505' && result.error.message?.includes('nh_connect_contacts_pkey')){requestAutomaticMail(data);showSuccess();return;}
    message('formError','Opslaan is niet bevestigd. Controleer je verbinding en probeer opnieuw. Laat het formulier open.');
    return;
   }
-  showSuccess();
+  requestAutomaticMail(data);showSuccess();
  }catch(e){message('formError',e instanceof Error?e.message:errorText)}
  finally{submitting=false;setBusy($('leadForm').querySelector('[type=submit]'),false,'Versturen')}
 });
@@ -84,7 +90,8 @@ async function patchContact(contact,patch){const r=await supabase.from('nh_conne
 function renderAdmin(){
  const m=[['Contacten',contacts.length],['Belverzoeken',contacts.filter(c=>c.choices.includes('callback')&&c.status!=='Afgerond'&&c.status!=='Geboekt').length],['Nieuwsbrief',uniqueSubscribers(contacts).length],['Geboekt',contacts.filter(c=>c.status==='Geboekt').length]];
  $('stats').replaceChildren(...m.map(([label,count])=>{let n=el('div','stat');n.append(el('p','',label),el('strong','',String(count)));return n;}));renderContacts();renderSubscribers();
- $('mailWarning').textContent=contacts.filter(c=>c.mail==='pending').length+' e-mailaanvragen in afwachting. Automatische verzending is nog niet aangesloten.';$('mailWarning').hidden=false;
+ const pending=contacts.filter(c=>c.mail==='pending').length,failed=contacts.filter(c=>c.mail==='failed').length;
+ $('mailWarning').textContent=config.emailConfigured===true?pending+' e-mailaanvragen in afwachting, '+failed+' niet bevestigd. Controleer deze contacten en volg zo nodig persoonlijk op.':pending+' e-mailaanvragen in afwachting. Automatische verzending is nog niet aangesloten.';$('mailWarning').hidden=false;
 }
 function renderContacts(){
  const q=$('search').value.trim().toLowerCase(),f=$('filter').value;
@@ -96,7 +103,7 @@ function renderContacts(){
   info.append(el('div','contact-name',c.name),el('div','contact-meta',[c.email||c.phone,c.period].filter(Boolean).join(' · ')||'Geen reisperiode opgegeven'));
   c.choices.forEach(k=>tags.append(tag(labels[k],k==='callback'?'gold':'')));
   if(c.followup)tags.append(tag('Opvolgen: '+c.followup,c.followup<=todayLocal()?'gold':'neutral'));
-  if(c.mail==='pending')tags.append(tag('E-mail wacht','gold'));
+  if(c.mail==='pending')tags.append(tag('E-mail wacht','gold'));else if(c.mail==='failed')tags.append(tag('E-mail niet bevestigd','gold'));else if(c.mail==='sent')tags.append(tag('E-mail verzonden','neutral'));
   info.append(tags);
   const controls=el('div','contact-actions'),status=el('select','status-select');status.setAttribute('aria-label','Contactstatus voor '+c.name);
   statusOptions.forEach(s=>{const o=el('option','',s);o.value=s;o.selected=s===c.status;status.append(o)});
