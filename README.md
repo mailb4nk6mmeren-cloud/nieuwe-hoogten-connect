@@ -17,7 +17,7 @@ De app vereist een gekoppeld Supabase-project en twee aangemaakte accounts. De a
 
 ## Installatie
 
-1. Zet de repository op GitHub (bij voorkeur Private vanwege eigen beeldmateriaal). Maak geen geheimen onderdeel van de repo.
+1. De repository staat op verzoek van de eigenaar openbaar op GitHub. Maak nooit geheimen of persoonsgegevens onderdeel van de repo.
 2. Kies een Supabase-project in de EU. Gebruik bij voorkeur een apart project voor Nieuwe Hoogten. De tabellen zijn specifiek benoemd, zodat ook een bewust gekozen bestaand project mogelijk is.
 3. Voer `database/setup.sql` eenmalig uit in de SQL Editor van dat project. Het script wijzigt geen bestaande tabellen; bij een naamconflict stopt de hele transactie. Voer daarna `database/verify.sql` uit.
 4. Maak in **Authentication → Users** twee verschillende gebruikers aan: één voor de beheerder en één voor de iPad. Gebruik sterke, unieke wachtwoorden. Voer wachtwoorden nooit in de repository in. Zet publieke registratie uit als het een nieuw, uitsluitend voor deze app bedoeld Supabase-project is. (Bij een gedeeld project: verander die instelling niet zonder controle van de andere apps.)
@@ -31,7 +31,7 @@ De app vereist een gekoppeld Supabase-project en twee aangemaakte accounts. De a
    npm run serve
    ```
    De productiebuild staat in `dist/`. De lokale server luistert op localhost:4174.
-8. GitHub Pages: open Settings → Pages, kies Deploy from a branch, branch main en map /docs en klik Save. Bij een nieuwe build kopieer je de inhoud van dist/ naar docs/ (behoud .nojekyll) en commit je de gewijzigde docs-bestanden. De repository is openbaar op verzoek van de eigenaar; zet er nooit persoonsgegevens, wachtwoorden of private sleutelbestanden in.
+8. Voor een statische test zonder echte contactgegevens: GitHub Pages via Settings → Pages, Deploy from a branch, main en /docs, Save. GitHub Pages is bedoeld voor projectpresentaties en kent beperkingen op commercieel gebruik; kies voor de zakelijke live-app een geschikte commerciële host (bijvoorbeeld Cloudflare Pages), gekoppeld aan GitHub, en publiceer de map `dist/` met het buildcommando `npm run build`. Zie https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits. Een nieuwe statische testbuild moet handmatig van dist/ naar docs/ worden gekopieerd (behoud .nojekyll).
 9. Open de URL op de iPad in Safari, voeg de app toe aan het beginscherm en log in met het registratieaccount. Gebruik Apple's Begeleide toegang om ongewenst wisselen van apps te voorkomen. Log op je eigen laptop of telefoon apart in met het beheeraccount. Test ook een hotspot-back-up.
 
 ## E-mailverzending aansluiten
